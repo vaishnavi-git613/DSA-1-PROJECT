@@ -1,0 +1,73 @@
+
+import java.util.*;
+import java.time.LocalDate;
+
+public class Module3 {
+
+    static class BloodUnit {
+
+        String id;
+        String bloodGroup;
+        LocalDate expiry;
+
+        BloodUnit(String id, String group, String date) {
+
+            this.id = id;
+            this.bloodGroup = group;
+            this.expiry = LocalDate.parse(date);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        // Queue for A+ blood units
+        Queue<BloodUnit> inventory = new LinkedList<>();
+
+        // Insert units in expiry-date order
+        inventory.add(new BloodUnit(
+            "B101", "A+", "2026-12-24"));
+
+        inventory.add(new BloodUnit(
+            "B102", "A+", "2026-12-25"));
+
+        inventory.add(new BloodUnit(
+            "B103", "A+", "2026-12-27"));
+
+        inventory.add(new BloodUnit(
+            "B104", "A+", "2026-12-29"));
+
+        // Display available units
+        System.out.println("Available Blood Units:");
+
+        for (BloodUnit unit : inventory) {
+
+            System.out.println(
+                unit.id + " - " + unit.expiry
+            );
+        }
+
+        // Issue the oldest unit first
+        System.out.println("\nIssuing Blood Unit:");
+
+        BloodUnit issued = inventory.poll();
+
+        if (issued != null) {
+
+            System.out.println(
+                "Issued Unit: " + issued.id
+            );
+
+            System.out.println(
+                "Expiry Date: " + issued.expiry
+            );
+        }
+
+        // Display remaining inventory
+        System.out.println("\nRemaining Blood Units:");
+
+        for (BloodUnit unit : inventory) {
+
+            System.out.println(unit.id);
+        }
+    }
+}
